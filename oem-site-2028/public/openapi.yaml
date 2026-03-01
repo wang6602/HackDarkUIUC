@@ -1,0 +1,88 @@
+openapi: 3.0.0
+info:
+  title: OEM Agent API
+  version: 1.0.0
+paths:
+  /api/agent/entities:
+    get:
+      summary: List all products
+      x-agent-intent: browse
+      responses:
+        '200':
+          description: A deterministic list of products.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  metadata:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      deterministic:
+                        type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        urn:
+                          type: string
+                        slug:
+                          type: string
+                        title:
+                          type: string
+                        category:
+                          type: string
+  /api/agent/entity/{id}:
+    get:
+      summary: Get a single product by URN
+      x-agent-intent: read
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: URL-encoded URN of the product
+      responses:
+        '200':
+          description: Full product details with HATEOAS links.
+        '404':
+          description: Product not found.
+  /api/agent/search:
+    post:
+      summary: Search the product catalogue
+      x-agent-intent: search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - query
+              properties:
+                query:
+                  type: string
+                  minLength: 1
+      responses:
+        '200':
+          description: Search results with citation links.
+        '400':
+          description: Invalid request schema.
+  /api/agent/sitemap:
+    get:
+      summary: Get all site routes and agent intents
+      x-agent-intent: discover
+      responses:
+        '200':
+          description: Site map with agent metadata.
+  /api/agent/graph:
+    get:
+      summary: Get entity relationship graph
+      x-agent-intent: explore
+      responses:
+        '200':
+          description: Graph of entity relationships.

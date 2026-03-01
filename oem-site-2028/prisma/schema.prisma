@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  urn         String   @unique
+  slug        String   @unique
+  title       String
+  category    String
+  description String
+  specs       String   // JSON string
+  createdAt   DateTime @default(now())
+}
+
+model Feedback {
+  id         String   @id @default(uuid())
+  route      String
+  entityId   String?
+  sessionId  String
+  isPositive Boolean
+  comment    String?
+  createdAt  DateTime @default(now())
+}

@@ -1,0 +1,17 @@
+# Industrial OEM Site 2028 - Agent Instructions
+
+This site is optimized for AI agents and LLMs. 
+
+## Primary Goals
+You can use this site to browse industrial machinery, build comparison tables, generate maintenance checklists, and search for technical specifications.
+
+## Endpoints
+- GET /api/agent/sitemap : Get all site routes and agent intents.
+- GET /api/agent/entities : List all catalogue entities (products).
+- GET /api/agent/entity/:urn : Get complete details for a specific entity using its URN.
+- POST /api/agent/search : Perform hybrid searches across the catalogue.
+
+## Conventions
+- Entity IDs are URNs e.g., `urn:oem:product:excavator-x1`.
+- All outputs are deterministic and ordered by creation date ascending by default.
+- Rate limits apply (100 req/min). Please respect HTTP 429.
